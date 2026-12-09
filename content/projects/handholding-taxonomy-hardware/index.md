@@ -33,7 +33,7 @@ slides: ""
 - **拘束構造の分析**：Iberallの対向様式（パッド対向・掌対向・側面対向）と手の局所座標系を用い、各形態で手のどの部位がどの方向のずれを防いでいるかを整理
 - **属性による違い**：親子では体格差に合う1指繋ぎ・4指掛け繋ぎ、恋人では触れ合いを楽しむ指包み繋ぎと一体感のある貝殻繋ぎ、友人では強く握らなくても外れにくい5指掛け繋ぎ・両掴み繋ぎが多い傾向
 
-<img src="figs/styles.jpg" alt="代表的な6つの手繋ぎ形態の模式図とロボットとの手繋ぎ" style="width: 90%; height: auto;">
+<img src="figs/styles.jpg" alt="代表的な6つの手繋ぎ形態の模式図とロボットとの手繋ぎ" style="width: 60%; height: auto;">
 
 ## 手繋ぎのためのハードウェア要件
 ロボットは人の手を握る側と人に握られる側の両方を担います。そこで、日本人の平均的な手の寸法をもとに、両方の立場で各対向様式が成り立つための条件を9つの要件として導出しました。
@@ -45,7 +45,7 @@ slides: ""
 
 これらを満たすため、全アクチュエータを掌に収めたワイヤ駆動ハンドを設計しました。19関節を7個の小型サーボで動かし、4指の開閉は1本のワイヤで連動させて相手の手の形に受動的に馴染むようにしています。総重量は169g、指幅は10.2mm、指間幅は9.7mmです。Shadow Hand・SVH・i-Limbといった既存のハンドと比べて指が細く、それらでは難しかった、指を深く組む貝殻繋ぎを実現しました。
 
-<img src="figs/hand_design.jpg" alt="開発したハンドの寸法と関節構成" style="width: 90%; height: auto;">
+<img src="figs/hand_design.jpg" alt="開発したハンドの寸法と関節構成" style="width: 60%; height: auto;">
 
 ## 接触を捉える分布触覚外装
 - **層構造**：ウレタンゴム・厚さ0.3mmのシート状感圧センサ・綿生地の3層（総厚約2mm）。センサをゴムより表面側に置き、手繋ぎの弱い接触も検知
@@ -53,8 +53,8 @@ slides: ""
 - **センサ配置**：6形態の接触部位を網羅するよう、指側面・指腹・掌に計32個を配置
 
 <div style="display: flex; gap: 2%; justify-content: center; align-items: center;">
-  <img src="figs/exterior.jpg" alt="分布触覚柔軟外装の構造" style="width: 62%; height: auto;">
-  <img src="figs/sensor_layout.png" alt="32個の触覚センサの配置" style="width: 32%; height: auto;">
+  <img src="figs/exterior.jpg" alt="分布触覚柔軟外装の構造" style="width: 40%; height: auto;">
+  <img src="figs/sensor_layout.png" alt="32個の触覚センサの配置" style="width: 20%; height: auto;">
 </div>
 
 ## 手繋ぎ状態の認識
@@ -63,7 +63,7 @@ slides: ""
 - **形態の分類**：32個のセンサ値と、各形態の教示データとの類似度を比較。接触が安定した部位ほど重みを大きくしたコサイン類似度を用いることで、握力の個人差に左右されず接触分布の形から形態を判定
 - **手を離す動作の検知**：握り返した直後のセンサ値を基準とし、接触パターンが変化して類似度が下がったときに、人が手を離そうとしていると判定
 
-<img src="figs/flowchart.png" alt="手繋ぎ状態の推定と握り返しの状態遷移" style="width: 80%; height: auto;">
+<img src="figs/flowchart.png" alt="手繋ぎ状態の推定と握り返しの状態遷移" style="width: 60%; height: auto;">
 
 ## 評価実験
 14名の参加者が6形態を各3回、計252試行行い、性能を評価しました（東京大学大学院情報理工学系研究科倫理審査承認：UT-IST-RE-240903）。
@@ -72,9 +72,9 @@ slides: ""
 - **形態の分類**：正答率は約50%で、チャンスレベル（16.7%）を有意に上回った。5指掛け繋ぎと4指掛け繋ぎの混同が多く、握り返し動作が似た3形態をまとめた4分類では72.2%
 - **手を離す動作の検知**：F1スコアは最大0.914で、接触の強さの総和で判定する方法（0.724）より高い性能
 
-<img src="figs/confusion_matrix.png" alt="手繋ぎ形態分類の混同行列（14名・252試行）" style="width: 70%; height: auto;">
+<img src="figs/confusion_matrix.png" alt="手繋ぎ形態分類の混同行列（14名・252試行）" style="width: 60%; height: auto;">
 
-<img src="figs/release_f1.png" alt="判定閾値に対する離脱動作検知の性能" style="width: 80%; height: auto;">
+<img src="figs/release_f1.png" alt="判定閾値に対する離脱動作検知の性能" style="width: 60%; height: auto;">
 
 ## 応用例
 - **歩行**（ページ上部の動画）：人型ロボットUnitree G1に装着し、人に握られた形態で握り返して一緒に歩行
