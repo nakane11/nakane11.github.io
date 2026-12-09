@@ -12,7 +12,7 @@
 {{ $anchor := $image_params.focal_point | default "Center" }}
 {{ $fill_image := .config.fill_image | default true }}
 {{ $showDate := .config.show_date | default true }}
-{{ $showReadTime := .config.show_read_time | default true }}
+{{ $showReadTime := ne .config.show_read_time false }}
 {{ $showReadMore := .config.show_read_more | default true }}
 {{ $hasMeta := or $showDate $showReadTime $showReadMore }}
 {{ $index := .index }}

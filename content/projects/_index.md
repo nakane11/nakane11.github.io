@@ -3,6 +3,9 @@ title: 'プロジェクト'
 date: 2024-05-19
 type: landing
 
+cascade:
+  reading_time: false
+
 # Page sections
 sections:
   - block: markdown
@@ -23,4 +26,5 @@ sections:
       fill_image: false
       columns: 3
       show_date: false
+      show_read_time: false
 ---

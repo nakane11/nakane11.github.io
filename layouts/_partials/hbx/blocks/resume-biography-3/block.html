@@ -1,7 +1,7 @@
 {{/* Hugo Blox: Biography 3 */}}
 {{/* Documentation: https://hugoblox.com/blocks/ */}}
 {{/* License: https://github.com/HugoBlox/kit/blob/main/LICENSE.md */}}
-{{/* Local override: drop the "Professional Summary" icon+heading above the bio text. */}}
+{{/* Local override: drop the "Professional Summary" heading; name moved above bio; left column shows only avatar + links. */}}
 
 {{/* Initialise */}}
 {{ $page := .wcPage }}
@@ -193,94 +193,6 @@
         </div>
         {{ end }}
 
-        {{/* Name and Role - Centered */}}
-        <div class="space-y-3">
-          {{/* Extract pronunciation for ruby annotation */}}
-          {{ $name_pronunciation := "" }}
-          {{ with $profile.name_pronunciation }}
-            {{ if eq (printf "%T" .) "string" }}
-              {{ $name_pronunciation = strings.TrimSpace . }}
-            {{ end }}
-          {{ end }}
-
-          {{/* Name with optional ruby pronunciation */}}
-          {{ if and $profile.title $name_pronunciation }}
-            <h1 class="{{ $name_class }} font-black text-gray-900 dark:text-white leading-tight">
-              <ruby class="hb-ruby-name">{{ $profile.title }}<rt>{{ $name_pronunciation }}</rt></ruby>
-            </h1>
-          {{ else }}
-            <h1 class="{{ $name_class }} font-black text-gray-900 dark:text-white leading-tight">
-              {{ $profile.title }}
-            </h1>
-          {{ end }}
-
-          {{ $pronouns := "" }}
-          {{ with $profile.pronouns }}
-            {{ if eq (printf "%T" .) "string" }}
-              {{ $pronouns = . }}
-            {{ end }}
-          {{ end }}
-          {{ with $pronouns }}
-            <p class="text-lg text-gray-600 dark:text-gray-400">({{ . }})</p>
-          {{ end }}
-
-          {{ $role_text := "" }}
-          {{ with $profile.role }}
-            {{ if eq (printf "%T" .) "string" }}
-              {{ $role_text = . }}
-            {{ end }}
-          {{ end }}
-          {{ with $role_text }}
-            <p class="text-2xl font-semibold text-primary-600 dark:text-primary-400">{{ . | markdownify | emojify }}</p>
-          {{ end }}
-
-          {{ $affiliations_raw := $profile.affiliations }}
-          {{ $affiliations := slice }}
-          {{ if reflect.IsSlice $affiliations_raw }}
-            {{ $affiliations = $affiliations_raw }}
-          {{ else if eq (printf "%T" $affiliations_raw) "string" }}
-            {{ $affiliations = slice $affiliations_raw }}
-          {{ end }}
-          {{ range $affiliations }}
-            {{ $aff_name := "" }}
-            {{ $aff_url := "" }}
-            {{ if reflect.IsMap . }}
-              {{ $nameRaw := index . "name" | default (index . "title") }}
-              {{ if ne $nameRaw nil }}
-                {{ $aff_name = printf "%v" $nameRaw }}
-              {{ end }}
-              {{ $urlRaw := index . "url" }}
-              {{ if eq (printf "%T" $urlRaw) "string" }}
-                {{ $aff_url = $urlRaw }}
-              {{ end }}
-            {{ else if eq (printf "%T" .) "string" }}
-              {{ $aff_name = . }}
-            {{ end }}
-            {{ $aff_name = strings.TrimSpace $aff_name }}
-            {{ $aff_url = strings.TrimSpace $aff_url }}
-            {{ if $aff_name }}
-              <p class="profile-affiliation text-sm text-gray-500 dark:text-gray-400">
-                {{ if $aff_url }}
-                  {{ $link := $aff_url }}
-                  {{ $scheme := (urls.Parse $link).Scheme }}
-                  {{ $target := "" }}
-                  {{ if not $scheme }}
-                    {{ if not (hasPrefix $link "#") }}
-                      {{ $link = $link | relLangURL }}
-                    {{ end }}
-                    {{ if eq (path.Ext $link) ".pdf" }}{{ $target = "target=\"_blank\" rel=\"noopener\"" }}{{ end }}
-                  {{ else if in (slice "http" "https") $scheme }}
-                    {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
-                  {{ end }}
-                  <a href="{{ $link | safeURL }}" {{ $target | safeHTMLAttr }} class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{{ $aff_name }}</a>
-                {{ else }}
-                  {{ $aff_name }}
-                {{ end }}
-              </p>
-            {{ end }}
-          {{ end }}
-        </div>
-
         {{/* Social Icons */}}
         {{ $links_raw := $profile.links }}
         {{ $links := slice }}
@@ -339,6 +251,29 @@
 
       {{/* Right Column: Flexible span */}}
       <div class="md:col-span-8">
+
+        {{/* Name (moved above bio — local override) */}}
+        <div class="mb-8">
+          {{/* Extract pronunciation for ruby annotation */}}
+          {{ $name_pronunciation := "" }}
+          {{ with $profile.name_pronunciation }}
+            {{ if eq (printf "%T" .) "string" }}
+              {{ $name_pronunciation = strings.TrimSpace . }}
+            {{ end }}
+          {{ end }}
+
+          {{/* Name with optional ruby pronunciation */}}
+          {{ if and $profile.title $name_pronunciation }}
+            <h1 class="{{ $name_class }} font-black text-gray-900 dark:text-white leading-tight">
+              <ruby class="hb-ruby-name">{{ $profile.title }}<rt>{{ $name_pronunciation }}</rt></ruby>
+            </h1>
+          {{ else }}
+            <h1 class="{{ $name_class }} font-black text-gray-900 dark:text-white leading-tight">
+              {{ $profile.title }}
+            </h1>
+          {{ end }}
+
+        </div>
 
         {{/* Bio Section (heading intentionally omitted — local override) */}}
         {{ $bio_content := "" }}
