@@ -1,5 +1,6 @@
 ---
 title: バックグラウンドストーリーを持つハグロボット「umoru」
+summary: 柔らかな空気外装と短いリンクを連ねたアームで、人をやさしく抱きしめるハグロボットの開発。
 date: "2025-09-01"
 featured: false
 profile: false
