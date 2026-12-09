@@ -32,7 +32,6 @@ slides: ""
 - **包み込む握り**：四指と母指を対向させて人の手を包める
 
 本研究で開発したWARABI Handは、人と同程度のサイズのハンド(約320g)にこれらの機能をすべて収めることで、既存のロボットにそのまま取り付けられるようにしました。
-
 名前は **W**arm-hearted・**A**nthropomorphic・**R**ubber skin・**A**nshin・Adjusta**B**le to human・**I**ntimate touch の頭文字で、わらび餅のような触り心地をコンセプトにしています。
 
 <img src="figs/fig1.png" alt="" style="width: 80%; height: auto;">

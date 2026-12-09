@@ -197,6 +197,7 @@
             <video src="{{ $video.RelPermalink }}"
                    poster="{{ $featured.RelPermalink }}"
                    class="featured-image"
+                   {{ with $image_params.width }}style="width: {{ . }}; margin-left: auto; margin-right: auto; display: block;"{{ end }}
                    autoplay loop muted playsinline></video>
             {{ with $image_params.caption }}<span class="article-header-caption">{{ . | markdownify | emojify }}</span>{{ end }}
           </div>
