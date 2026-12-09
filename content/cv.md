@@ -15,6 +15,7 @@ sections:
         [**CVをダウンロード (PDF)**](/uploads/cv.pdf)
     design:
       text_align: left
+      css_class: wide-text
 
   - block: markdown
     content:
@@ -33,6 +34,7 @@ sections:
           東京大学教養学部 理科1類
     design:
       text_align: left
+      css_class: wide-text
 
   - block: markdown
     content:
@@ -49,6 +51,7 @@ sections:
 
     design:
       text_align: left
+      css_class: wide-text
 
   - block: markdown
     content:
@@ -65,6 +68,7 @@ sections:
 
     design:
       text_align: left
+      css_class: wide-text
 
   - block: markdown
     content:
@@ -96,6 +100,7 @@ sections:
         
     design:
       text_align: left
+      css_class: wide-text
 
   - block: markdown
     content:
@@ -118,5 +123,6 @@ sections:
         
     design:
       text_align: left
+      css_class: wide-text
 
 ---

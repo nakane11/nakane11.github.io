@@ -98,3 +98,8 @@ section:has(> a[id^="share-link-"]) {
 img.featured-image[src*="/projects/"] {
   width: 60% !important;
 }
+
+/* CV・論文ページのMarkdownブロックの幅を広げる（デフォルトの65ch + 約11文字分） */
+.wide-text .max-w-prose {
+  max-width: calc(65ch + 11em) !important;
+}

@@ -62,4 +62,5 @@ sections:
 
     design:
       text_align: left
+      css_class: wide-text
 ---
