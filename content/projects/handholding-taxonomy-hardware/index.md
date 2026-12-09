@@ -11,6 +11,8 @@ external_link: ""
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder.
 image:
+  filename: figs/video1.jpg
+  video: figs/video1.mp4
   caption: 手繋ぎ形態の分類と分布触覚5指ハンド
   focal_point: Smart
 

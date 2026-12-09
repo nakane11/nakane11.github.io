@@ -13,8 +13,6 @@ affiliations:
   - name: JSK Robotics Laboratory
     url: http://www.jsk.t.u-tokyo.ac.jp/index-j.html
   - name: The University of Tokyo
-status:
-  icon: "🤖"
 role: ''
 bio: |
   東京大学大学院情報理工学系研究科 知能機械情報学専攻 博士課程、[情報システム工学研究室](http://www.jsk.t.u-tokyo.ac.jp/index-j.html)所属。ロボットが人に付き添って支援するための身体的コミュニケーションとして手繋ぎに着目し、人と手を繋ぐロボットの研究を行っています。
