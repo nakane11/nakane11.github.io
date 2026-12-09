@@ -1,0 +1,135 @@
+% 2026年度 工学系4WINGS「科学技術協創コース」応募用 CV
+% コンパイル: latexmk cv_stc.tex（.latexmkrc で upLaTeX + dvipdfmx）
+\documentclass[uplatex,dvipdfmx,a4paper,10pt]{jsarticle}
+
+\usepackage[margin=20mm,top=18mm,bottom=18mm]{geometry}
+\usepackage[haranoaji]{pxchfon}
+\usepackage{xcolor}
+\usepackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{6\baselineskip}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{pxjahyper}
+
+\definecolor{accent}{HTML}{1F5A78}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{}{0pt}{}[{\color{accent}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{10pt}{2pt}
+\setlist{nosep,leftmargin=1.4em}
+\setlist[enumerate]{label={[\arabic*]},leftmargin=2.2em,itemsep=3.5pt,before={\interlinepenalty=10000\relax}}
+
+% 年月 | 内容 の2列行
+\newcommand{\entry}[2]{\noindent\begin{tabularx}{\linewidth}{@{}p{28mm}X@{}}#1 & #2\end{tabularx}\par\vspace{1pt}}
+\newcommand{\authhead}[1]{\par\vspace{4pt}{\small\bfseries\color{accent}〔#1〕}\par\vspace{-1pt}}
+\newcommand{\me}{\textbf{中根 葵}}
+\newcommand{\meen}{\textbf{A.~Nakane}}
+
+\begin{document}
+
+\begin{center}
+{\huge\bfseries 中根 葵}\quad{\Large Aoi Nakane}\par
+\vspace{6pt}
+{\small
+東京大学大学院 情報理工学系研究科 知能機械情報学専攻 博士課程2年\\
+E-mail: \href{mailto:nakane@jsk.imi.i.u-tokyo.ac.jp}{nakane@jsk.imi.i.u-tokyo.ac.jp}
+\par}
+\end{center}
+\vspace{-6pt}
+
+\section{学歴}
+\entry{2025.04 -- 現在}{東京大学大学院 情報理工学系研究科 知能機械情報学専攻 博士課程}
+\entry{2023.04 -- 2025.03}{東京大学大学院 学際情報学府 学際情報学専攻 先端表現情報学コース 修士課程 修了}
+\entry{2021.04 -- 2023.03}{東京大学 工学部 機械情報工学科 卒業}
+\entry{2019.04 -- 2021.03}{東京大学 教養学部 理科一類}
+
+\section{経歴}
+\entry{2026.04 -- 現在}{日本学術振興会 特別研究員（DC2）}
+\entry{2025.04 -- 現在}{JST 次世代研究者挑戦的研究プログラム　東京大学「グリーントランスフォーメーションを先導する高度人材育成（SPRING GX）」プロジェクト生}
+\entry{2023.10 -- 現在}{東京大学 高齢社会総合研究国際卓越大学院（WINGS-GLAFS）プログラム履修生}
+
+\section{研究・教育に係る補助業務}
+\entry{2023 -- 2024}{NEDO「次世代人工知能・ロボットの中核となるインテグレート技術開発」\newline プロジェクト「オンサイト・ティーチングに基づく認識動作AIの簡易導入システム」\mbox{技術補佐員}}
+\entry{2023, 2024}{「ロボットシステム演習」（東京大学工学部 機械系2年生対象）ティーチング・アシスタント}
+\entry{2023}{「機械ソフトウェア演習」（東京大学工学部 機械系3年生対象）ティーチング・アシスタント}
+
+\section{研究概要}
+ロボットが人に付き添って支援するための身体的コミュニケーションとして\textbf{手繋ぎ}に着目し，人と手を繋ぐロボットの研究を行っている．
+手繋ぎを実現するには，\textbf{人の手になじむ接触}と，\textbf{相手に応じた振る舞い}の両方が必要である．
+そこで，柔らかい皮膚，手全体に分布した触覚センサ，人の指と交互に組める細身の指を特徴とする五指ハンドを開発した．
+さらに，このハンドの触覚から相手の繋ぎ方を捉えて握り返す動作と，人の手を引いて自律的に案内する動作を実現した．
+現在は繋いでいる間に加えて\textbf{その前後}にも範囲を広げ，ロボットが手を差し出して繋ぎ，離すまでの一連の過程を人の動きに合わせて実現する研究に取り組んでいる．
+
+\section{受賞}
+\begin{enumerate}
+  \item scikit-robot：リコンフィギュアラブルロボットの動的モデル再構成を支援する統合フレームワーク，\textbf{SI2025 優秀講演賞}（研究業績\ref{pub:skr}），2026年2月．
+  \item 手繋ぎ可能な分布触覚五指ハンドによる状態認識と適応行動の実現，\textbf{東京大学大学院学際情報学府 優秀修士論文コース長賞}，2025年3月．
+  \item 人との手繋ぎのための対人適合可能な小型五指ロボットハンドの開発，\textbf{SI2024 優秀講演賞}（研究業績\ref{pub:hh}），2025年2月．
+  \item カメラによる自己位置推定と吸着ポンプの真空検知による吸着位置のオンサイトティーチングデバイス，\textbf{SI2024 優秀講演賞}（研究業績\ref{pub:cam}），2025年2月．
+  \item 壁面着脱可能なインテリジェント省電力吸着センサモジュールによるロボットのための環境モニタリング，\textbf{SI2024 優秀講演賞}（研究業績\ref{pub:wall}），2025年2月．
+  \item 指側面の近接・力覚で人の手の握り状態を推定する五指ハンドの開発と手繋ぎ動作の実現，\textbf{日本機械学会 若手優秀講演フェロー賞}（研究業績\ref{pub:grip}），2024年5月．
+\end{enumerate}
+
+\section{研究業績}
+\subsection*{査読付き論文誌}
+\authhead{主著：2件}
+\begin{enumerate}
+  \item \me, 山口 直也, 矢野倉 伊織, 岡田 慧：分布触覚を用いた手繋ぎ状態推定に基づく応答的把持システム，\textit{ヒューマンインタフェース学会論文誌}，Vol.28，No.4，2026（掲載予定）．
+  \item \me, 山口 直也, 矢野倉 伊織, 岡田 慧：手繋ぎのための握り返し可能な分布触覚5指ハンドの開発，\textit{日本ロボット学会誌}（早期公開），2026．
+\end{enumerate}
+\authhead{共著：3件}
+\begin{enumerate}[resume]
+  \item 山口 直也, \me, 矢野倉 伊織, 岡田 慧：汎用ロボットと環境脱着ロボットアーム群によるタスク委任スケジューリング，\textit{計測自動制御学会論文集}，Vol.62，No.9，pp.353--360，2026．
+  \item 山口 直也, \me, 長谷川 峻, 矢野倉 伊織, 小島 邦生, 岡田 慧：オンデマンド知能空間のための力学的安定性を考慮した脱着アームの配置と取付面形状の同時最適化，\textit{計測自動制御学会論文集}，Vol.62，No.9，pp.323--331，2026．
+  \item S.~Hasegawa, A.~Nagata, \meen, M.~Matsumura, K.~Okada: Development and Application of Wide-Range Precise Proximity Sensor, \textit{Journal of Robotics and Mechatronics}, Vol.38, No.3, pp.729--739, 2026.
+\end{enumerate}
+
+\subsection*{査読付き国際会議}
+\authhead{主著：2件}
+\begin{enumerate}[resume]
+  \item \meen, I.~Yanokura, S.~Hasegawa, N.~Yamaguchi, K.~Kojima, K.~Okada, M.~Inaba: WARABI Hand: Five-fingered Robotic Hand with Flexible Skin and Force Sensors for Social Interaction, \textit{IEEE International Conference on Robotics and Automation (ICRA)}, pp.18120--18126, 2024.
+  \item \meen, I.~Yanokura, A.~Ichikura, K.~Okada, M.~Inaba: Development of Robot Guidance System Using Hand-holding with Human and Measurement of Psychological Security, \textit{IEEE International Conference on Robot and Human Interactive Communication (RO-MAN)}, pp.2030--2036, 2023.
+\end{enumerate}
+\authhead{共著：2件}
+\begin{enumerate}[resume]
+  \item I.~Yanokura, T.~Makabe, N.~Yamaguchi, H.~Sato, K.~Matsuo, \meen, K.~Okada: IMU-based Joint Stiffness Identification for Reconfigurable Modular Robot Arms via Differentiable Kinematics, \textit{IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, 2026.
+  \item I.~Yanokura, K.~Matsuo, H.~Ishida, S.~Morita, \meen, N.~Yamaguchi, T.~Makabe, K.~Okada: scikit-robot: An Integrated Framework for Solving Structural Challenges in Dynamic Modeling for Reconfigurable Robotics, \textit{IEEE/SICE International Symposium on System Integration (SII)}, pp.239--244, 2026.
+\end{enumerate}
+
+\subsection*{解説記事}
+\authhead{共著：1件}
+\begin{enumerate}[resume]
+  \item 長谷川 峻, \me, 矢野倉 伊織, 岡田 慧：汎用性・高密度性・省配線性・多点接触検知性を備えた汎用高密度触覚シート，\textit{ロボット（日本ロボット工業会機関誌）}，No.287，pp.45--47，2025．
+\end{enumerate}
+
+\subsection*{国内学会発表}
+\authhead{主著：6件}
+\begin{enumerate}[resume]
+  \item \me, 山口 直也, 矢野倉 伊織, 岡田 慧：5指ロボットにおけるタスク駆動型ハンドロコマニピュレーションの身体的役割分担，SICEシステムインテグレーション部門講演会，2B3-09，2025．
+  \item \me, 澤田 智佳, 宮道 彩乃, 山口 直也, 矢野倉 伊織, 岡田 慧：バックグラウンドストーリーを持つハグロボット「umoru」の研究3：人をやさしく抱きしめる短円節から構成される連続屈曲アームの設計と開発，日本ロボット学会学術講演会，1J4-03，2025．
+  \item\label{pub:hh} \me, 山口 直也, 矢野倉 伊織, 小島 邦生, 岡田 慧：人との手繋ぎのための対人適合可能な小型五指ロボットハンドの開発，SICEシステムインテグレーション部門講演会，2E2-06，2024．
+  \item \me, 矢野倉 伊織, 長谷川 峻, 小島 邦生, 岡田 慧, 稲葉 雅幸：接触面に合わせて変形可能な柔軟被覆と触覚を有する手繋ぎのための五指ロボットハンドの開発，日本ロボット学会学術講演会，1E3-05，2023．
+  \item\label{pub:grip} \me, 長谷川 峻, 矢野倉 伊織, 真壁 佑, 山口 直也, 岡田 慧, 稲葉 雅幸：指側面の近接・力覚で人の手の握り状態を推定する五指ハンドの開発と手繋ぎ動作の実現，日本機械学会ロボティクス・メカトロニクス講演会，1A1-C16，2023．
+  \item \me, 矢野倉 伊織, 東風上 奏絵, 岡田 慧, 稲葉 雅幸：人の先導と場所教示をもとに案内行動を獲得するロボットの手繋ぎ誘導システム，日本ロボット学会学術講演会，4D1-04，2022．
+\end{enumerate}
+\authhead{共著：12件}
+\begin{enumerate}[resume]
+  \item 矢野倉 伊織, 真壁 佑, 山口 直也, 佐藤 裕弥, 松尾 健登, \me, 岡田 慧：リコンフィギュアラブルモジュラーロボットのための微分可能キネマティクスによるIMUベース関節剛性同定，日本機械学会ロボティクス・メカトロニクス講演会，1P1-P10，2026．
+  \item\label{pub:skr} 矢野倉 伊織, 松尾 健登, 石田 寛和, 森田 壮祐, \me, 山口 直也, 真壁 佑, 岡田 慧：scikit-robot：リコンフィギュアラブルロボットの動的モデル再構成を支援する統合フレームワーク，SICEシステムインテグレーション部門講演会，1C7-06，2025．
+  \item 澤田 智佳, 宮道 彩乃, \me, 矢野倉 伊織, 岡田 慧：バックグラウンドストーリーを持つハグロボット「umoru」の研究1：コンセプトデザイン，日本ロボット学会学術講演会，1J4-01，2025．
+  \item 宮道 彩乃, 澤田 智佳, \me, 矢野倉 伊織, 岡田 慧：バックグラウンドストーリーを持つハグロボット「umoru」の研究2：生命感を演出する膜構造とインフレータブル機構の設計と開発，日本ロボット学会学術講演会，1J4-02，2025．
+  \item 澤田 智佳, 宮道 彩乃, \me, 矢野倉 伊織, 岡田 慧：バックグラウンドストーリーを持つハグロボット「umoru」の研究4：体験創出と印象評価，日本ロボット学会学術講演会，1J4-04，2025．
+  \item 長谷川 峻, 矢野倉 伊織, \me, 山口 直也, 岡田 慧：シートの面付け構成法と部品実装データ自動加工による汎用高密度触覚シートの大規模化，日本機械学会ロボティクス・メカトロニクス講演会，1P1-T10，2025．
+  \item 矢野倉 伊織, 小島 邦生, 山口 直也, \me, 真壁 佑, 山口 真奈美, 岡田 慧：卓上双腕移動台車ロボット“Jedy”を用いた大学におけるロボットプログラミング教育の実践 ～実践的ロボティクス教育の可能性と課題～，日本機械学会ロボティクス・メカトロニクス講演会，2A2-I08，2025．
+  \item 山口 直也, 矢野倉 伊織, 真壁 佑, \me, 小島 邦生, 岡田 慧：脱着可能モジュールによる知能空間展開を利用したオンデマンドタスク実行，SICEシステムインテグレーション部門講演会，1B5-08，2024．
+  \item 矢野倉 伊織, 山口 直也, \me, 真壁 佑, 永田 彩羽, 平井 仁, 澤田 智佳, 市倉 愛子, 星野 由紀子, 岡田 慧, 稲葉 雅幸：Riberry：低コスト、カスタマイズ可能、小型、通信可能 継続的統合の5Cフレームワークによる教育的ロボットソフトウェアハードウェアの構成法，SICEシステムインテグレーション部門講演会，1E1-03，2024．
+  \item\label{pub:wall} 矢野倉 伊織, 山口 直也, \me, 岡田 慧：壁面着脱可能なインテリジェント省電力吸着センサモジュールによるロボットのための環境モニタリング，SICEシステムインテグレーション部門講演会，1B5-09，2024．
+  \item\label{pub:cam} 矢野倉 伊織, 山口 直也, \me, 長谷川 峻, 岡田 慧：カメラによる自己位置推定と吸着ポンプの真空検知による吸着位置のオンサイトティーチングデバイス，SICEシステムインテグレーション部門講演会，1B5-01，2024．
+  \item 長谷川 峻, \me, 山口 直也, 矢野倉 伊織, 岡田 慧, 稲葉 雅幸：省配線で独立に読み出せる超小型センサセルを分布させた汎用高密度触覚シート，日本機械学会ロボティクス・メカトロニクス講演会，1P2-Q02，2024．
+\end{enumerate}
+
+\end{document}
