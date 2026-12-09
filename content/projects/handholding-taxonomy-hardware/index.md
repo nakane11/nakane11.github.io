@@ -72,10 +72,7 @@ slides: ""
 - **形態の分類**：正答率は約50%で、チャンスレベル（16.7%）を有意に上回った。5指掛け繋ぎと4指掛け繋ぎの混同が多く、握り返し動作が似た3形態をまとめた4分類では72.2%
 - **手を離す動作の検知**：F1スコアは最大0.914で、接触の強さの総和で判定する方法（0.724）より高い性能
 
-<div style="display: flex; gap: 2%; justify-content: center;">
-  <img src="figs/cm_female.png" alt="形態分類の混同行列（女性）" style="width: 48%; height: auto;">
-  <img src="figs/cm_male.png" alt="形態分類の混同行列（男性）" style="width: 48%; height: auto;">
-</div>
+<img src="figs/confusion_matrix.png" alt="手繋ぎ形態分類の混同行列（14名・252試行）" style="width: 70%; height: auto;">
 
 <img src="figs/release_f1.png" alt="判定閾値に対する離脱動作検知の性能" style="width: 80%; height: auto;">
 
