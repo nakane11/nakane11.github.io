@@ -1,6 +1,8 @@
 ---
 title: 6種類の手繋ぎが可能な分布触覚ハンドと応答的把持システム
 summary: 人同士の手繋ぎを6形態に分類し、そのすべてを実現できる分布触覚5指ハンドの設計と開発。
+aliases:
+  - /projects/handholding-taxonomy-hardware/
 date: "2026-07-20"
 featured: true
 profile: false

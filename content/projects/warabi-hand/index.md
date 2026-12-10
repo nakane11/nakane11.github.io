@@ -1,6 +1,8 @@
 ---
 title: WARABI Hand：柔軟外装と触覚を有する手繋ぎのための5指ハンド
 summary: 柔軟な外装と各指リンクの力覚センサを備えた、人と手を繋ぐための5指ロボットハンドの開発。
+aliases:
+  - /projects/robotic-hand/
 date: "2024-05-14"
 featured: true
 profile: false

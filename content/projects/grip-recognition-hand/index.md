@@ -44,11 +44,9 @@ slides: ""
 <div style="display: flex; gap: 2%; justify-content: center; align-items: flex-end;">
   <figure style="width: 25%; margin: 0;">
     <img src="figs/shake.jpg" alt="握手（上：人同士、下：ハンドと人）" style="width: 100%; height: auto;">
-    <figcaption style="text-align: center; font-size: 0.9em;">握手</figcaption>
   </figure>
   <figure style="width: 25%; margin: 0;">
     <img src="figs/shell.jpg" alt="貝殻繋ぎ（上：人同士、下：ハンドと人）" style="width: 100%; height: auto;">
-    <figcaption style="text-align: center; font-size: 0.9em;">貝殻繋ぎ</figcaption>
   </figure>
 </div>
 
@@ -62,11 +60,9 @@ slides: ""
 <div style="display: flex; gap: 2%; justify-content: center; align-items: center;">
   <figure style="width: 22%; margin: 0;">
     <img src="figs/underactuated.png" alt="4指を1つのモータで曲げる劣駆動機構の紐の経路" style="width: 100%; height: auto;">
-    <figcaption style="text-align: center; font-size: 0.9em;">劣駆動機構</figcaption>
   </figure>
   <figure style="width: 58%; margin: 0;">
     <img src="figs/thumb.png" alt="親指の四節リンク機構の動作" style="width: 100%; height: auto;">
-    <figcaption style="text-align: center; font-size: 0.9em;">親指のリンク機構</figcaption>
   </figure>
 </div>
 
@@ -78,11 +74,9 @@ slides: ""
 <div style="display: flex; gap: 2%; justify-content: center; align-items: center;">
   <figure style="width: 25%; margin: 0;">
     <img src="figs/board.jpg" alt="指側面のセンサ基板と取り付け位置" style="width: 100%; height: auto;">
-    <figcaption style="text-align: center; font-size: 0.9em;">指側面のセンサ基板</figcaption>
   </figure>
   <figure style="width: 60%; margin: 0;">
     <img src="figs/system.png" alt="ハンドとロボットのハードウェア構成" style="width: 100%; height: auto;">
-    <figcaption style="text-align: center; font-size: 0.9em;">ハードウェア構成</figcaption>
   </figure>
 </div>
 
@@ -98,11 +92,9 @@ slides: ""
 <div style="display: flex; gap: 2%; justify-content: center; align-items: center;">
   <figure style="width: 45%; margin: 0;">
     <img src="figs/prox_shake.png" alt="握手を判定したときの近接センサ値" style="width: 100%; height: auto;">
-    <figcaption style="text-align: center; font-size: 0.9em;">握手（近接センサ）</figcaption>
   </figure>
   <figure style="width: 45%; margin: 0;">
     <img src="figs/prox_shell.png" alt="貝殻繋ぎを判定したときの近接センサ値" style="width: 100%; height: auto;">
-    <figcaption style="text-align: center; font-size: 0.9em;">貝殻繋ぎ（近接センサ）</figcaption>
   </figure>
 </div>
 
@@ -111,11 +103,9 @@ slides: ""
 <div style="display: flex; gap: 2%; justify-content: center; align-items: center;">
   <figure style="width: 45%; margin: 0;">
     <img src="figs/force_shake.png" alt="握手を終了したときの力センサ値" style="width: 100%; height: auto;">
-    <figcaption style="text-align: center; font-size: 0.9em;">握手（力センサ）</figcaption>
   </figure>
   <figure style="width: 45%; margin: 0;">
     <img src="figs/force_shell.png" alt="貝殻繋ぎを終了したときの力センサ値" style="width: 100%; height: auto;">
-    <figcaption style="text-align: center; font-size: 0.9em;">貝殻繋ぎ（力センサ）</figcaption>
   </figure>
 </div>
 
