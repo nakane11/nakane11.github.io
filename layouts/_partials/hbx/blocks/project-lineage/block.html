@@ -1,0 +1,100 @@
+{{/* Custom block: project lineage diagram for the Projects landing page.
+     All text, pages and labels are configured in content/projects/_index.md. */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $c := $block.content }}
+{{ if not (reflect.IsMap $c) }}{{ $c = dict }}{{ end }}
+
+{{ define "_partials/project-lineage/card.html" }}
+  {{ $item := site.GetPage .cfg.page }}
+  {{ if not $item }}
+    {{ errorf "project-lineage: page %q not found" .cfg.page }}
+  {{ else }}
+    {{ $image_params := partial "functions/get_page_image_params.html" $item }}
+    {{ $poster := partial "functions/get_featured_image.html" $item }}
+    {{ $video := "" }}
+    {{ with $image_params.video }}{{ $video = $item.Resources.GetMatch . }}{{ end }}
+    <article class="pl-card {{ .cell }}" style="--pl-order: {{ index .order $item.RelPermalink | default 99 }};">
+      <a class="pl-thumb" href="{{ $item.RelPermalink }}" aria-label="{{ $item.Title | plainify }}">
+        {{ if $video }}
+          <video src="{{ $video.RelPermalink }}" {{ with $poster }}poster="{{ .RelPermalink }}"{{ end }}
+                 autoplay loop muted playsinline preload="metadata"></video>
+        {{ else }}
+          {{ with $poster }}<img src="{{ .RelPermalink }}" alt="" loading="lazy" decoding="async">{{ end }}
+        {{ end }}
+        {{ with $.cfg.years }}<span class="pl-years">{{ . }}</span>{{ end }}
+      </a>
+      <div class="pl-body">
+        <h3 class="pl-title"><a href="{{ $item.RelPermalink }}">{{ $item.Title }}</a></h3>
+        <p class="pl-summary">{{ (partial "functions/get_summary" $item) | plainify | htmlUnescape }}</p>
+        {{ with $.cfg.labels }}
+          <ul class="pl-labels">
+            {{ range . }}<li class="pl-label pl-label--{{ .kind | default "plain" }}">{{ .text }}</li>{{ end }}
+          </ul>
+        {{ end }}
+      </div>
+    </article>
+  {{ end }}
+{{ end }}
+
+{{ $hands := $c.hands }}
+{{ $hug := $c.hug }}
+{{ $app := $c.application }}
+{{ $der := $c.derived }}
+
+{{/* Rank every tile by date (newest first); used as the display order on small screens */}}
+{{ $all := slice }}
+{{ range (slice $hands $app $der $hug) }}
+  {{ range .items }}{{ with site.GetPage .page }}{{ $all = $all | append . }}{{ end }}{{ end }}
+{{ end }}
+{{ $order := dict }}
+{{ range $i, $p := sort $all "Date" "desc" }}{{ $order = merge $order (dict $p.RelPermalink (add $i 1)) }}{{ end }}
+
+<div class="pl-wrap">
+  <div class="pl-grid">
+    {{/* Group backgrounds (desktop only) */}}
+    <div class="pl-bg pl-bg--hands" aria-hidden="true"></div>
+    <div class="pl-bg pl-bg--hug" aria-hidden="true"></div>
+    <div class="pl-bg pl-bg--app" aria-hidden="true"></div>
+    <div class="pl-bg pl-bg--der" aria-hidden="true"></div>
+
+    {{/* Hands: the main lineage */}}
+    <h2 class="pl-head pl-head--hands">
+      {{ $hands.title }}
+      {{ with $hands.tag }}<span class="pl-label pl-label--{{ .kind | default "plain" }}">{{ .text }}</span>{{ end }}
+    </h2>
+    {{ range $i, $it := $hands.items }}
+      {{ if gt $i 0 }}<div class="pl-arrow pl-arrow--main pl-cell-ha{{ $i }}" aria-hidden="true"></div>{{ end }}
+      {{ partial "project-lineage/card.html" (dict "order" $order "cfg" $it "cell" (printf "pl-cell-h%d pl-tone-main" (add $i 1))) }}
+    {{ end }}
+
+    {{/* Application of the first hand */}}
+    <div class="pl-link pl-link--main pl-cell-link-app">
+      <span class="pl-link-label">{{ $app.link_label }}</span>
+    </div>
+    <h2 class="pl-head pl-head--app">{{ $app.title }}</h2>
+    {{ range first 1 $app.items }}
+      {{ partial "project-lineage/card.html" (dict "order" $order "cfg" . "cell" "pl-cell-app pl-tone-main") }}
+    {{ end }}
+
+    {{/* Side branch derived from the latest hand */}}
+    <div class="pl-link pl-link--side pl-cell-link-der">
+      <span class="pl-link-label">{{ $der.link_label }}</span>
+    </div>
+    <h2 class="pl-head pl-head--der">{{ $der.title }}</h2>
+    {{ range $i, $it := first 2 $der.items }}
+      {{ if gt $i 0 }}
+        <div class="pl-arrow pl-arrow--side pl-cell-da" {{ if not $der.step_label }}aria-hidden="true"{{ end }}>
+          {{ with $der.step_label }}<span class="pl-link-label">{{ . }}</span>{{ end }}
+        </div>
+      {{ end }}
+      {{ partial "project-lineage/card.html" (dict "order" $order "cfg" $it "cell" (printf "pl-cell-d%d pl-tone-side" (add $i 1))) }}
+    {{ end }}
+
+    {{/* Hug robot */}}
+    <h2 class="pl-head pl-head--hug">{{ $hug.title }}</h2>
+    {{ range first 1 $hug.items }}
+      {{ partial "project-lineage/card.html" (dict "order" $order "cfg" . "cell" "pl-cell-hug pl-tone-side") }}
+    {{ end }}
+  </div>
+</div>
