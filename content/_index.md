@@ -1,0 +1,29 @@
+---
+# Leave the homepage title empty to use the site title
+title: ''
+summary: ''
+date: 2022-10-24
+type: landing
+
+sections:
+  - block: resume-biography-3
+    content:
+      # Choose a user profile to display (a folder name within `content/authors/`)
+      username: me
+      text: ''
+    design:
+      background:
+        gradient_mesh:
+          enable: false
+
+      # Name heading sizing to accommodate long or short names
+      name:
+        size: xl
+
+      # Avatar customization
+      avatar:
+        size: medium
+        shape: circle
+      
+      text_align: left
+---
