@@ -22,7 +22,7 @@ sections:
       title: "学歴"
       text: |
         - 2025年～
-          東京大学大学院情報理工学系研究科 知能機械情報学専攻 博士課程
+          東京大学大学院情報理工学系研究科 知能機械情報学専攻 博士課程（2028年3月修了見込み）
         
         - 2023年～2025年
           東京大学大学院学際情報学府 学際情報学専攻先端表現情報学コース 修士課程
@@ -110,23 +110,14 @@ sections:
 
   - block: markdown
     content:
-      title: "技術"
+      title: "技術スキル"
       text: |
-        **ソフトウェア**
-        - プログラミング言語: Python, EusLisp, C++, C
-        - ミドルウェア: ROS (Navigation Stack, smach等)
-        - 開発環境: Linux (Ubuntu), Git/GitHub
-     
-        **設計ツール**
-        - 3D CAD (SolidWorks)
-        - PCB CAD (Altium Designer)
+        - **言語**: Python, C++, C, EusLisp
+        - **開発環境**: ROS, Linux (Ubuntu), Git/GitHub
+        - **組込み**: マイコン（ESP32, STM32 等）のファームウェア開発, シングルボードコンピュータ（Radxa 等）を用いたロボットシステム構築
+        - **設計**: 機構設計 (SolidWorks), 回路・基板設計 (Altium Designer)
+        - **製作**: 3Dプリンタによる試作, フライス盤・ボール盤等による追加工, 金属切削部品の設計・発注
 
-        **組み込み・ハードウェア**
-        - マイクロコントローラ: ESP32, Arduino, STM32
-        - センシング: RGBDカメラ, LiDAR, 近接センサ，感圧センサ，空気圧センサ
-        - 機構・制御: ワイヤ駆動，モータ・空気圧制御，センサフィードバック
-        - 実装: 3Dプリンタによるプロトタイピング，柔軟素材（ゴム，布，ビニール）による外装造形
-        
     design:
       text_align: left
       css_class: wide-text
